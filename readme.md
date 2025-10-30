@@ -1,154 +1,251 @@
-# grainion - the λ prompt for redox OS
+# grainion - ion shell configuration for redox OS
 
 **teamprecision06 (virgo ♍ / VI. the lovers)**  
-*ion shell configuration - elegant, minimal, sovereign*
+*choose your shell with intention*
 
-⚒️ "choose your shell with love. the λ prompt guides you home." ⚒️
-
----
-
-## the vision
-
-**grainion** is grainzsh's cousin for **redox OS** - bringing the same λ prompt elegance to ion shell.
-
-like grainzsh wraps your zsh terminal in loving precision, grainion does the same for redox's ion shell.
-
-**the λ (lambda) prompt**: functional. pure. mathematical. beautiful.
+⚒️ https://github.com/teamprecision06/grainion ⚒️
 
 ---
 
-## why ion? why redox?
+## what are we building here?
 
-### **redox OS philosophy**
-- **microkernel architecture** (not monolithic linux)
-- **written in rust** (memory-safe, fast)
-- **scheme-based resources** (file:, network:, time:)
-- **minimal** (runs on 1GB RAM!)
+imagine you've just booted redox OS for the first time.
 
-### **ion shell philosophy**
-- **modern syntax** (not bash-compatible)
-- **rust implementation** (no C legacy)
-- **simple** (no posix complexity)
-- **fast** (efficient, minimal)
+you see a prompt. it says `user@redox#` or something similar.
 
-### **grain network alignment**
-- **sovereignty** (own your OS, not just your userspace)
-- **rust ecosystem** (steel + redox + ion)
-- **minimalism** (less is more)
-- **educational** (learn from first principles)
+**here's the question:** does your prompt *mean* something? or is it just... there?
+
+**grainion** is about making your shell prompt *intentional*. we're going to configure ion (redox's default shell) to use the **λ (lambda)** prompt.
+
+why lambda? hold that thought - we'll get there. first principles.
 
 ---
 
-## features
+## what is redox OS?
 
-### **the λ prompt**
-```ion
-λ
+let me ask you something: **why does an operating system need to be built on C code from the 1970s?**
+
+it doesn't.
+
+**redox OS** is a complete operating system written in **rust** from scratch. not "linux with rust userspace" - the *kernel itself* is rust.
+
+### the redox philosophy:
+
+**microkernel architecture:**
+- kernel does *one thing*: message passing between processes
+- everything else (drivers, filesystems, networking) runs in userspace
+- if a driver crashes, kernel keeps running
+
+**capability-based security:**
+- no root user (seriously!)
+- every process has explicit capabilities
+- you can't accidentally `sudo rm -rf /` because there's no `sudo`
+
+**scheme-based resources:**
+- `file://` for filesystem
+- `network://` for networking
+- `time://` for time services
+- everything is a URL, not a file
+
+does this sound familiar? it's how the web works. **redox applies web architecture to OS design.**
+
+---
+
+## what is ion shell?
+
+redox comes with **ion** - a modern shell written in rust.
+
+**here's what makes ion different:**
+
+**it's NOT bash:**
+- no heredocs (use echo or redirection)
+- cleaner syntax (`let VAR = value` not `export VAR=value`)
+- no decades of POSIX cruft
+
+**it's fast:**
+- rust implementation
+- minimal memory footprint
+- startup time measured in milliseconds
+
+**it's simple:**
+- one config file: `~/.config/ion/initrc`
+- read it once, understand it completely
+- no plugin system bloat
+
+**think about it:** when was the last time you *understood* your shell's entire configuration?
+
+with ion, you can.
+
+---
+
+## why the λ (lambda) prompt?
+
+okay, here's where we get to the heart of it.
+
+your shell prompt is the *first thing you see* every time you open a terminal. you see it hundreds of times a day.
+
+**what does it communicate?**
+
+most prompts say: `$` or `#` or `%` or `>`
+
+these are... arbitrary. they don't *mean* anything.
+
+**λ (lambda) means something:**
+
+### 1. functional programming
+
+lambda represents a function. in scheme (which we use with steel lisp):
+
+```scheme
+(lambda (x) (* x 2))
+; a function that doubles its input
 ```
 
-clean. functional. perfect.
+every time you see **λ**, you're reminded: *functions are values. computation is transformation.*
 
-### **steel auto-install**
-```ion
-# check if steel is installed
-if not command -v steel > /dev/null
-    echo "⚒️ installing steel (rust lisp for grain network)..."
-    # download and install steel
-    # (redox pkg integration coming soon!)
-end
+### 2. lambda calculus
+
+in the 1930s, alonzo church invented lambda calculus - a mathematical system that can express *any* computation.
+
+```
+λx.x         ; identity: returns input unchanged
+λx.λy.x      ; constant: returns first argument
+λf.λx.f(f x) ; apply function twice
 ```
 
-### **grain aliases**
-```ion
-# babashka-style commands (steel-based on redox)
-alias gb = 'steel ~/grain/grainbarrel/grainbarrel.scm'
-alias gt = 'steel ~/grain/graintime/graintime.scm'
-alias gf = 'steel ~/grain/grainflow/grainflow.scm'
+**this is the foundation of all programming.** your prompt reminds you of this.
 
-# navigation
-alias grain = 'cd /home/user/grain'
-alias g6 = 'cd /home/user/grain/teamprecision06'
-```
+### 3. minimalism with meaning
 
-### **minimal dependencies**
-```
-just:
-1. redox OS (with ion shell)
-2. our config (~/.config/ion/initrc)
-3. steel (auto-installed!)
+compare:
+- `user@hostname:/long/path/here$` - cluttered, context-heavy
+- `λ` - one character, infinite depth
 
-sovereign. simple. fast.
-```
+**you already know** what user you are. you already know what machine this is.
+
+**what you need to remember** is that you're working with *functions*, with *transformations*, with *lambda*.
+
+---
+
+## the sovereignty question
+
+let me ask you something deeper.
+
+**do you understand your operating system?**
+
+not "can you use it" - **do you understand how it works?**
+
+linux kernel: **28 million lines of code**  
+you'll never read it all. nobody has.
+
+redox kernel: **~100,000 lines of code**  
+you *could* read this. in a few weeks of dedicated study.
+
+**this matters** because:
+
+if you don't understand your OS, you don't *own* it. you're *renting* infrastructure you can't audit, can't modify, can't trust.
+
+**sovereignty isn't just about self-hosting.** it's about *comprehension*.
+
+**grainion is tiny:**
+- one config file (~60 lines)
+- read it in 5 minutes
+- understand it completely
+- modify it however you want
+
+this is what **sovereign computing** means.
 
 ---
 
 ## installation
 
-### **1. boot redox OS**
-```bash
-# on your ubuntu machine with QEMU:
-cd ~/redox-vm
+### step 1: boot redox OS
 
-qemu-system-x86_64 \
-  -enable-kvm \
-  -cpu host \
-  -m 1024 \
-  -smp 1 \
-  -drive file=redox_demo_x86_64_2024-09-07_1225_harddrive.img,format=raw \
-  -device e1000,netdev=net0 \
-  -netdev user,id=net0
-```
+you need redox running. see our getting-started guide:
+- download redox 0.9.0 stable
+- boot in QEMU (1GB RAM is plenty)
+- log in (user: `user`, password: empty)
 
-### **2. install grainion**
+### step 2: create ion config directory
+
 ```ion
-# in redox VM:
-# (assuming we have network access and can clone repos)
-
-# create config directory
 mkdir -p ~/.config/ion
-
-# download grainion config
-# (manual copy for now, network coming soon!)
 ```
 
-### **3. see the λ**
+**what's happening here?**
+
+ion looks for `~/.config/ion/initrc` at startup. if it exists, ion runs it.
+
+(like `.bashrc` but in the XDG standard location - `~/.config/` for configs)
+
+### step 3: create minimal config
+
+since redox 0.9.0 doesn't have networking yet, we'll type this manually:
+
 ```ion
+echo "let PROMPT = \"λ \"" >> ~/.config/ion/initrc
+echo "echo \"λ grainion loaded ⚒️\"" >> ~/.config/ion/initrc
+```
+
+**line by line breakdown:**
+
+**`let PROMPT = "λ "`**
+- `let` creates a variable (ion syntax)
+- `PROMPT` is ion's prompt variable
+- `"λ "` is our prompt: lambda + space
+
+**`echo "..."`**
+- prints greeting when shell starts
+- reminds you grainion is active
+
+### step 4: restart ion
+
+open a new terminal or type `ion` to start a new shell.
+
+**you should see:**
+
+```ion
+λ grainion loaded ⚒️
 λ
 ```
 
-perfect. ⚒️
+**beautiful.** ⚒️
 
 ---
 
-## configuration
+## what you just did
 
-### **~/.config/ion/initrc** (ion shell config file)
+pause for a moment.
 
-based on web research, ion uses `~/.config/ion/initrc` for configuration:
+**you just:**
+1. configured a shell from scratch
+2. chose a meaningful prompt
+3. made it yours
+
+**you didn't:**
+1. install a plugin manager
+2. copy someone's dotfiles blindly
+3. download 50MB of themes
+
+**this is the difference between:**
+- **consumption** (using someone else's config)
+- **creation** (understanding and building your own)
+
+---
+
+## full configuration (template/initrc)
+
+when you're ready for the complete setup:
 
 ```ion
 # grainion - ion shell configuration for redox OS
 # teamprecision06 (virgo / the lovers)
-# "choose your shell with love"
+# "choose your shell with intention"
 
 # --------------------
 # THE λ PROMPT
 # --------------------
 let PROMPT = "λ "
-
-# --------------------
-# STEEL AUTO-INSTALL
-# --------------------
-# check if steel is installed
-if not command -v steel > /dev/null
-    echo "⚒️ steel not found - installation needed!"
-    echo "⚒️ visit: https://github.com/mattwparas/steel"
-    echo "⚒️ or wait for grain package manager!"
-    # future: auto-download and install
-    # let STEEL_URL = "https://github.com/mattwparas/steel/releases/latest"
-    # download $STEEL_URL/steel-redox-x86_64.tar.gz
-    # extract and install
-end
 
 # --------------------
 # STEEL PATH
@@ -169,293 +266,353 @@ end
 alias gb = 'steel ~/grain/grainbarrel/grainbarrel.scm'
 alias gt = 'steel ~/grain/graintime/graintime.scm'
 alias gf = 'steel ~/grain/grainflow/grainflow.scm'
-alias gs = 'steel ~/grain/grainsync/grainsync.scm'
 
 # navigation shortcuts
 alias grain = 'cd ~/grain'
 alias g6 = 'cd ~/grain/teamprecision06'
-alias g02 = 'cd ~/grain/teamtreasure02'
-alias g12 = 'cd ~/grain/teamtravel12'
-
-# --------------------
-# REDOX-SPECIFIC
-# --------------------
-# explore redox schemes
-alias schemes = 'ls /'  # shows: file:, network:, time:, etc.
-
-# check memory (redox is efficient!)
-alias mem = 'cat memory:info'
-
-# --------------------
-# ENVIRONMENT
-# --------------------
-# set editor (once we have one!)
-# let EDITOR = cursor  # future: cursor on redox!
-let EDITOR = vi  # for now, vi works
 
 # --------------------
 # GREETING
 # --------------------
-echo "λ grainion loaded (redox OS edition) ⚒️"
-echo "teamprecision06 - choose your shell with love"
-echo ""
-echo "steel path: $(which steel || echo 'not installed')"
-echo "redox version: $(cat file:VERSION || echo 'unknown')"
-echo ""
+echo "λ grainion loaded ⚒️"
+echo "teamprecision06 - choose your shell with intention"
 ```
+
+**read through this.** does every line make sense?
+
+if not, that's good - it means you're thinking critically. ask questions. understand *why*.
 
 ---
 
-## the λ philosophy (same as grainzsh!)
+## the steel connection
 
-### **why lambda?**
+you might notice: several aliases reference **steel**.
 
-#### **1. functional programming**
-```scheme
-; lambda in steel (scheme)
-(map (lambda (x) (* x 2)) '(1 2 3))
-; => (2 4 6)
+**what is steel?**
 
-; the λ represents: function as value
+steel is a scheme (lisp dialect) implementation written in rust. it's:
+- **fast** (rust implementation)
+- **embeddable** (can be used as scripting language)
+- **functional** (lambda calculus in practice!)
+
+**why does this matter for redox?**
+
+```
+redox (rust OS)
+  ↓
+ion (rust shell)
+  ↓
+steel (rust lisp)
+  ↓
+grain (steel modules)
 ```
 
-#### **2. lambda calculus**
-```
-λx.x         ; identity function
-λx.λy.x      ; constant function  
-λf.λx.f(f x) ; application
+**entire stack is rust.** you can read *all* of it. you can understand *all* of it.
 
-; alonzo church, 1930s
-; foundation of all computation
+**this is sovereignty.**
+
+---
+
+## ion vs bash: what you need to know
+
+you're probably coming from bash/zsh. here are the key differences:
+
+### variables
+
+```bash
+# bash:
+export VAR="value"
+
+# ion:
+let VAR = "value"
 ```
 
-#### **3. minimalism**
+**why?** ion's syntax is clearer. `let` explicitly creates a variable. `=` uses spaces (like math).
+
+### conditionals
+
+```bash
+# bash:
+if [ -f file ]; then
+    echo "exists"
+fi
+
+# ion:
+if exists file
+    echo "exists"
+end
+```
+
+**why?** ion drops the `[ ]` bracket syntax. uses actual words: `exists`, `not`, `and`, `or`.
+
+### no heredocs
+
+```bash
+# bash:
+cat << 'EOF'
+multiple lines
+of text
+EOF
+
+# ion:
+# use echo or redirection instead
+echo "line 1" > file
+echo "line 2" >> file
+```
+
+**why?** ion is simpler. fewer features, clearer mental model.
+
+---
+
+## redox schemes: a new way to think
+
+in linux, "everything is a file". in redox, **everything is a scheme**.
+
+**what does this mean?**
+
+```bash
+# linux:
+/dev/sda1          # block device (file-like)
+/proc/cpuinfo      # process info (file-like)
+/sys/class/net     # network info (file-like)
+
+# redox:
+file:///           # actual files
+time://            # time service (not a file!)
+network://         # network stack (not a file!)
+```
+
+**why does this matter?**
+
+in linux, everything being a file is a **lie**. you can't `cat /dev/sda1` and get meaningful output. it's a device, not a file.
+
+in redox, schemes are **honest**. if it's `file://`, it's a file. if it's `time://`, it's a service.
+
+**think about it:** which is clearer?
+
+---
+
+## configuration as philosophy
+
+your shell config reflects your values.
+
+**what does grainion value?**
+
+**1. intentionality**
+- every line means something
+- no cargo-culted config
+- you understand what you're running
+
+**2. minimalism**
+- 60 lines total
+- no plugins, no frameworks
+- just ion + your choices
+
+**3. educational**
+- comments explain *why*, not just *what*
+- encourages reading the source
+- asks questions, prompts thinking
+
+**4. functional**
+- λ prompt reminds you: functions are values
+- steel integration: lisp in practice
+- lambda calculus foundations
+
+**5. sovereign**
+- you can read all of it
+- you can modify all of it
+- you own your environment
+
+---
+
+## extending grainion
+
+**here's a challenge for you:**
+
+grainion is intentionally minimal. what would *you* add?
+
+**some ideas:**
+
+**show current directory?**
 ```ion
-λ  # one character
-#  # two characters (typical)
-$  # one character (bash)
->  # one character (powershell)
-
-# λ wins on:
-# - meaning (functional, mathematical)
-# - aesthetics (elegant, sophisticated)
-# - philosophy (grain network values)
+let PROMPT = "λ $PWD > "
+# do you want this? or is it clutter?
 ```
 
----
-
-## differences from grainzsh
-
-### **ion vs zsh syntax**
-
-| feature | zsh (grainzsh) | ion (grainion) |
-|---------|----------------|----------------|
-| **config file** | `~/.zshrc` | `~/.config/ion/initrc` |
-| **variables** | `export VAR=value` | `let VAR = value` |
-| **conditionals** | `if [ -f file ]; then` | `if exists file` |
-| **functions** | `function name() { }` | `fn name() { }` |
-| **aliases** | `alias name='cmd'` | `alias name = 'cmd'` |
-| **heredocs** | supported | NOT supported |
-| **command check** | `command -v cmd` | `command -v cmd` |
-
-### **what works in redox (as of 0.9.0)**
-
-✅ **working:**
-- `ls`, `cd`, `echo`, `cat`
-- `exists` (check file existence)
-- `command` (check if command exists)
-- `alias`, `let` (variables)
-- basic piping and redirection
-
-❌ **not working (yet):**
-- `ip addr`, `ifconfig` (no networking tools by default)
-- `cat time:` (schemes are services, not files)
-- heredocs (ion doesn't support them)
-- many linux utilities (minimal OS!)
-
----
-
-## redox OS integration
-
-### **steel on redox**
-
-steel is perfect for redox because:
-1. **written in rust** (like redox!)
-2. **statically linkable** (musl-friendly)
-3. **small footprint** (minimal dependencies)
-4. **functional** (matches λ prompt philosophy)
-
-### **future: grain package manager**
-
+**show git branch?**
 ```ion
-# future vision:
-λ grain install steel
-⚒️ downloading steel for redox...
-⚒️ installing to ~/.cargo/bin/steel
-✅ steel installed!
-
-λ grain install graintime
-⚒️ cloning graintime modules...
-✅ graintime ready!
-
-λ gt
-12025-10-30--0930-PDT--moon-dhanistha--asc-scor28--sun-12h--kae3g
+# ion can run commands in prompts
+let PROMPT = "λ $(git branch --show-current) "
+# useful? or distracting?
 ```
 
----
-
-## file structure
-
-```
-grainion/
-├── readme.md              # this file
-├── template/
-│   └── initrc             # template ion config
-├── personal/
-│   └── kae3g/
-│       └── initrc         # personal config (gitignored)
-├── scripts/
-│   └── install.sh         # installation script
-└── docs/
-    ├── ion-vs-zsh.md      # syntax comparison
-    └── redox-setup.md     # redox-specific setup
-```
-
----
-
-## integration with team06
-
-### **the four choices**
-
-```
-spring/summer → grainenvvars (environment config)
-fall/winter   → grainzsh (zsh on linux/mac/ubuntu)
-               → grainion (ion on redox OS)         ← YOU ARE HERE
-haute couture → clojure-s6 (bespoke supervision)
-prêt-à-porter → clojure-sixos (ready-to-wear OS)
-                → redox OS (rust microkernel OS!)
-```
-
-**grainion is the redox edition of grainzsh** ⚒️
-
----
-
-## examples
-
-### **basic session (in redox VM)**
+**color?**
 ```ion
-λ cd ~/grain
-λ ls
-teamprecision06/  teamtreasure02/  teamtravel12/
-
-λ steel graintime/graintime.scm
-12025-10-30--0930-PDT--moon-dhanistha--asc-scor28--sun-12h--kae3g
-
-λ echo "⚒️ building on redox!"
-⚒️ building on redox!
-
-λ
+# ion supports ANSI colors
+let PROMPT = "\x1b[32mλ\x1b[0m "  # green lambda
+# adds value? or just decoration?
 ```
 
-### **steel repl**
-```ion
-λ steel
-> (+ 1 2 3)
-6
-> (map (lambda (x) (* x x)) '(1 2 3 4 5))
-(1 4 9 16 25)
-> (exit)
-
-λ
-```
+**there's no right answer.** the question is: **what serves your workflow?**
 
 ---
 
-## current status
+## the grain network vision
 
-### **what works today (12025-10-30)**
+grainion is part of a larger system: **grain network**.
 
-✅ redox 0.9.0 stable downloaded  
-✅ booted in QEMU  
-✅ orbital GUI working  
-✅ ion shell responsive  
-✅ basic commands verified  
-✅ grainion repo created  
-✅ readme written  
-
-### **next steps**
-
-⚒️ test initrc config in redox VM  
-⚒️ verify steel installation on redox  
-⚒️ create grainion installation script  
-⚒️ test grain aliases  
-⚒️ integrate with grain package manager  
-⚒️ build from redox source  
-
----
-
-## philosophy alignment
-
-### **sovereignty stack**
+**the stack:**
 
 ```
-hardware (framework 16)
-    ↓
-hypervisor (QEMU/KVM)
-    ↓
+hardware (framework 16 laptop)
+  ↓
+hypervisor (QEMU/KVM for testing)
+  ↓
 OS (redox - rust microkernel)
-    ↓
+  ↓
 shell (ion - rust shell)
-    ↓
+  ↓
 lisp (steel - rust scheme)
-    ↓
-grain (sovereign computing)
+  ↓
+modules (grain - steel libraries)
+  ↓
+applications (built in steel/rust)
+  ↓
+sovereignty (you understand it all)
 ```
 
-**full rust stack. full sovereignty.** ⚒️
+**grainion is layer 4:** shell configuration.
 
-### **minimalism**
+**but it connects to everything:**
+- ion is redox's shell (layer 3)
+- steel runs in ion (layer 5)
+- grain modules use steel (layer 6)
 
-```
-ubuntu 24.04:    ~3GB RAM usage
-redox 0.9.0:     ~200MB RAM usage
-
-oh-my-zsh:       ~50 plugins, slow startup
-grainion:        one file, instant startup
-
-bash history:    decades of POSIX cruft
-ion syntax:      modern, clean, fast
-```
-
-**choose minimal. choose fast. choose sovereign.** ⚒️
+**each layer is:**
+- **readable** (you can study the source)
+- **modifiable** (you can change behavior)
+- **educational** (designed to teach)
 
 ---
 
-## the lovers' wisdom
+## team 06: precision and love
 
-*"your shell is your daily companion.*  
-*your prompt is your constant guide.*  
-*your OS is your foundation.*  
-*your philosophy is your sovereignty.*
+grainion is part of **teamprecision06** (virgo ♍ / VI. the lovers).
 
-*choose λ for function.*  
-*choose ion for simplicity.*  
-*choose redox for sovereignty.*  
-*choose grain for wisdom.*
+**what does this mean?**
 
-*grainion: where ion meets grain.*  
-*redox edition: rust, minimal, sovereign."* ⚒️
+**virgo energy:** precision, discernment, care  
+**the lovers:** conscious choice, sacred union
+
+**team 06 modules:**
+- **grainenvvars** - environment variables (choose your config)
+- **grainion** - shell config (choose your prompt) ← you are here
+- **clojure-s6** - process supervision (choose your services)
+- **clojure-sixos** - os integration (choose your system)
+
+**the theme:** every layer is a **choice**.
+
+you're not just "using a shell" - you're **choosing your interface**.  
+you're not just "setting a prompt" - you're **declaring your philosophy**.
+
+**the lovers tarot card** asks: what will you choose?
+
+**grainion answers:** λ (lambda). function. transformation. sovereignty.
 
 ---
 
-## links
+## questions to consider
 
-- **grainSOURCE**: https://github.com/teamprecision06/grainion
-- **redox OS**: https://redox-os.org
-- **ion shell**: https://doc.redox-os.org/ion-manual/
-- **steel lisp**: https://github.com/mattwparas/steel
-- **grainzsh** (zsh edition): https://github.com/grain12pbc/grainzsh
-- **team06**: https://github.com/teamprecision06
+let me leave you with some questions. no right answers - just reflection.
+
+**1. what does your prompt communicate?**
+
+if someone sees your terminal, what does your prompt tell them about how you think?
+
+**2. do you understand your tools?**
+
+can you explain how your shell works? not just use it - *explain* it?
+
+**3. what is essential?**
+
+if you had to rebuild your config from scratch, what would you keep? what would you drop?
+
+**4. why lambda?**
+
+seriously - why *this* symbol? what does it mean to you?
+
+**5. what is sovereignty worth?**
+
+how much time would you invest to understand your entire stack?
+
+---
+
+## next steps
+
+**if you're just getting started:**
+1. boot redox OS
+2. install minimal grainion (3 lines!)
+3. use it for a day
+4. notice how λ makes you think differently
+
+**if you're ready to go deeper:**
+1. read the full `template/initrc`
+2. understand every line
+3. modify it - make it yours
+4. study ion shell docs
+5. read redox kernel source
+
+**if you want to contribute:**
+1. fork grainion
+2. add your modifications
+3. share what you learned
+4. help others understand
+
+---
+
+## resources
+
+**redox OS:**
+- book: https://doc.redox-os.org/book/
+- source: https://gitlab.redox-os.org/redox-os/redox
+- chat: https://chat.redox-os.org/
+
+**ion shell:**
+- manual: https://doc.redox-os.org/ion-manual/
+- source: https://gitlab.redox-os.org/redox-os/ion
+
+**steel lisp:**
+- github: https://github.com/mattwparas/steel
+- docs: https://mattwparas.github.io/steel/
+
+**grain network:**
+- team 06: https://github.com/teamprecision06
+- team 02: https://github.com/teamtreasure02
+- team 12: https://github.com/kae3g/teamkae3gtravel12
+
+---
+
+## final reflection
+
+you've read this far. that means something.
+
+**most people don't read documentation.** they copy commands, paste them, hope they work.
+
+**you're different.** you want to *understand*.
+
+**grainion is for you.**
+
+it's minimal because understanding beats features.  
+it's intentional because philosophy beats convenience.  
+it's educational because sovereignty beats dependency.
+
+**the λ prompt asks you every time you open a terminal:**
+
+*are you transforming? are you creating? are you understanding?*
+
+**or are you just consuming?**
+
+choose wisely. ⚒️
 
 ---
 
@@ -466,30 +623,14 @@ ion syntax:      modern, clean, fast
 
 ---
 
-*"fashion fades, style is eternal." - coco chanel*  
-*"λx.x" - alonzo church (identity)*  
-*"choose your shell with love." - the lovers*  
-*"from rust, by rust, for rust." - redox OS*
-
----
-
 ## license
 
-MIT OR apache-2.0
+dual-licensed under your choice of:
+- **mit license** - see [license-mit.md](license-mit.md)
+- **apache license 2.0** - see [license-apache.md](license-apache.md)
 
-copyright (c) 12025 grain network
+you may use this software under either license, or under any other permissive open source license of your choosing, provided you include attribution to the original authors.
 
-permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "software"), to deal in the software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, and to permit persons to whom the software is furnished to do so, subject to the following conditions:
+**we believe in maximum freedom for users and developers!** ⚒️
 
-the above copyright notice and this permission notice shall be included in all copies or substantial portions of the software.
-
-the software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. in no event shall the authors or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the software or the use or other dealings in the software.
-
----
-
-licensed under the apache license, version 2.0 (the "license"); you may not use this file except in compliance with the license. you may obtain a copy of the license at:
-
-http://www.apache.org/licenses/LICENSE-2.0
-
-unless required by applicable law or agreed to in writing, software distributed under the license is distributed on an "as is" basis, without warranties or conditions of any kind, either express or implied. see the license for the specific language governing permissions and limitations under the license.
-
+permissive use allowed for all use cases with attribution - commercial, personal, educational, any purpose. fork it, modify it, learn from it, build with it.
