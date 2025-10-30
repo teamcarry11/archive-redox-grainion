@@ -1,0 +1,67 @@
+# grainion - ion shell configuration for redox OS
+# teamprecision06 (virgo / the lovers)
+# "choose your shell with love"
+
+# --------------------
+# THE λ PROMPT
+# --------------------
+let PROMPT = "λ "
+
+# --------------------
+# STEEL AUTO-INSTALL CHECK
+# --------------------
+# check if steel is installed
+if not command -v steel > /dev/null
+    echo "⚒️ steel not found - installation needed!"
+    echo "⚒️ visit: https://github.com/mattwparas/steel"
+    echo "⚒️ or wait for grain package manager!"
+    # future: auto-download and install
+    # let STEEL_URL = "https://github.com/mattwparas/steel/releases/latest"
+    # download and install
+end
+
+# --------------------
+# STEEL PATH
+# --------------------
+# add steel to path if installed locally
+if exists ~/.cargo/bin/steel
+    let PATH = ~/.cargo/bin:$PATH
+end
+
+if exists ~/.steel/bin
+    let PATH = ~/.steel/bin:$PATH
+end
+
+# --------------------
+# GRAIN ALIASES
+# --------------------
+# steel-based grain commands
+alias gb = 'steel ~/grain/grainbarrel/grainbarrel.scm'
+alias gt = 'steel ~/grain/graintime/graintime.scm'
+alias gf = 'steel ~/grain/grainflow/grainflow.scm'
+alias gs = 'steel ~/grain/grainsync/grainsync.scm'
+
+# navigation shortcuts
+alias grain = 'cd ~/grain'
+alias g6 = 'cd ~/grain/teamprecision06'
+alias g02 = 'cd ~/grain/teamtreasure02'
+alias g12 = 'cd ~/grain/teamtravel12'
+
+# --------------------
+# REDOX-SPECIFIC
+# --------------------
+# explore redox schemes
+alias schemes = 'ls /'
+
+# --------------------
+# ENVIRONMENT
+# --------------------
+# set editor
+let EDITOR = vi
+
+# --------------------
+# GREETING
+# --------------------
+echo "λ grainion loaded (redox OS edition) ⚒️"
+echo "teamprecision06 - choose your shell with love"
+echo ""
